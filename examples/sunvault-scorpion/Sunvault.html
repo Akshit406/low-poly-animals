@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunvault Scorpion · Model review</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1520px;padding:4vw;background:#fafaf8;color:#102e33;font:16px/1.5 system-ui,sans-serif}main{margin:auto}h1,h2{letter-spacing:-.045em;line-height:1.07}h1{font-size:clamp(36px,5vw,72px);margin:.2em 0}h2{font-size:clamp(24px,2.8vw,38px);margin:1.5em 0 .7em}small{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#09646c;font-weight:bold}p{color:#4a6265;margin:8px 0 18px}section{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}figure{margin:0;border:1px solid #dbe4e3;background:white;border-radius:14px;overflow:hidden}figcaption{font-weight:600;padding:14px 18px;background:#f0f4f3}img,video{display:block;width:100%;height:auto}a{color:#00616d;text-underline-offset:4px}nav{display:flex;gap:24px;flex-wrap:wrap;margin:22px 0 32px}nav a{display:block;background:#0c444c;padding:10px 20px;border-radius:8px;color:white;font-weight:600;text-decoration:none}a:hover{color:#b16900}nav a:hover{background:#0b6067;color:white}.pair{position:relative;background:white;border:1px solid #dbe4e3;overflow:hidden;border-radius:14px;max-width:980px}.pair img+img{position:absolute;top:0;left:0;clip-path:inset(0 50% 0 0)}.pair i{position:absolute;inset:0 auto 0 50%;width:2px;background:#f59e21}input{width:min(100%,980px);accent-color:#09646c;display:block;margin:14px 0}@media(max-width:700px){section{grid-template-columns:1fr}nav{gap:8px}nav a{padding:9px 14px}}
+</style>
+<main>
+<small>Snipe a UFO &nbsp; / &nbsp; Boss study</small>
+<h1>Sunvault Scorpion</h1>
+<p>Eight walking legs · Two articulated pincers · Five tail joints · 9,292 triangles</p>
+<nav><a href="sunvault-scorpion.blend">Blender source</a><a href="sunvault-scorpion.glb">Animated GLB</a><a href="sunvault-scorpion.fbx">Animated FBX</a></nav>
+<section>
+<figure><figcaption>Original concept</figcaption><a href="sunvault-scorpion-concept.png"><img src="sunvault-scorpion-concept.png" alt="Original concept"></a></figure>
+<figure><figcaption>Blender render</figcaption><a href="sunvault-scorpion-render.png"><img src="sunvault-scorpion-render.png" alt="Blender render"></a></figure>
+</section>
+<h2>Silhouette check</h2>
+<p>Drag the slider to compare the concept on the left with the Blender model on the right. The model has a little more space around the tail for movement.</p>
+<div class="pair"><img src="sunvault-scorpion-render.png" alt="Blender model"><img id="art" src="sunvault-scorpion-concept.png" alt="Original artwork"><i id="marker"></i></div>
+<input type="range" aria-label="Concept coverage" value="50" min="0" max="100" oninput="document.getElementById('art').style.clipPath='inset(0 '+(100-this.value)+'% 0 0)';document.getElementById('marker').style.left=this.value+'%'">
+<h2>Watchful idle</h2>
+<p>The body rises, the pincers flex, and the stinger follows the weight shift. Press Space in Blender to play the four-second loop.</p>
+<section><figure><figcaption>Joined mesh · 24 fps</figcaption><video src="sunvault-scorpion-idle.mp4" loop muted controls playsinline preload="metadata"></video></figure>
+<figure><figcaption>Joined mesh · One material with 2K maps</figcaption><a href="sunvault-scorpion-game.png"><img src="sunvault-scorpion-game.png" alt="Game mesh rendered in Blender"></a></figure></section>
+<h2>Orthographic views</h2>
+<section><figure><figcaption>Front</figcaption><a href="views/Front.png"><img src="views/Front.png" alt="Front view" loading="lazy"></a></figure>
+<figure><figcaption>Back</figcaption><a href="views/Back.png"><img src="views/Back.png" alt="Back view" loading="lazy"></a></figure>
+<figure><figcaption>Left</figcaption><a href="views/Left.png"><img src="views/Left.png" alt="Left view" loading="lazy"></a></figure>
+<figure><figcaption>Right</figcaption><a href="views/Right.png"><img src="views/Right.png" alt="Right view" loading="lazy"></a></figure>
+<figure><figcaption>Top</figcaption><a href="views/Top.png"><img src="views/Top.png" alt="Top view" loading="lazy"></a></figure>
+<figure><figcaption>Underside</figcaption><a href="views/Under.png"><img src="views/Under.png" alt="Under view" loading="lazy"></a></figure></section>
+<h2>Rig and materials</h2>
+<p>Open the Editable components view layer to work on 126 pieces. Switch to Game mesh to inspect the joined asset. Both layers share the 51-bone Blender rig. The GLB and FBX contain baked motion. See the <a href="sunvault-scorpion-drawings.png">design sheet</a> for the original proportions. The tail follows the main concept and side drawing.</p>
+<p><a href="textures/BaseColor.png">BaseColor</a> &nbsp; · &nbsp; <a href="textures/Normal.png">Normal</a> &nbsp; · &nbsp; <a href="textures/Roughness.png">Roughness</a> &nbsp; · &nbsp; <a href="textures/Emission.png">Emission</a></p>
+</main></html>

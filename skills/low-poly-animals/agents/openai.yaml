@@ -1,0 +1,4 @@
+interface:
+  display_name: "Low Poly Animals"
+  short_description: "Model, rig, and animate low-poly Roblox pets"
+  default_prompt: "Use $low-poly-animals to build and rig an original Roblox pet from my concept."

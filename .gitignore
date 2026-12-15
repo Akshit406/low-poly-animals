@@ -1,0 +1,8 @@
+/build/
+.venv/
+__pycache__/
+*.py[cod]
+*.blend[0-9]*
+.ruff_cache/
+.DS_Store
+Thumbs.db

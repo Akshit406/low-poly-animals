@@ -1,0 +1,4 @@
+# Install in the system Python virtual environment used to run build.py.
+numpy==2.2.6
+scipy==1.15.3
+Pillow==12.1.1

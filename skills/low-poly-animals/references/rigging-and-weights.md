@@ -1,0 +1,40 @@
+# Skinning and pre-animation deformation checks
+
+Use this guide to skin a new pet, fix an existing rig, or verify a rig before making its production actions. Diagnose in a working copy so rest-pose changes, bind experiments, and test keys preserve existing animation.
+
+## 1. Prepare the mesh and skeleton
+
+1. Inspect a neutral pose with visible limb gaps and a small natural pre-bend at elbows, knees, and hocks. Verify scale, mesh and armature alignment, and transforms before binding. On an already animated rig, investigate scale or rest-pose mismatch in a copy before changing transforms or rebinding.
+2. Fit the front leg from shoulder through elbow and wrist to the paw. Fit the rear leg from hip through knee and hock to the paw. Use side and front views to locate centers inside the volume and verify bone roll and hinge direction. Set the paw control and pole so the chain bends toward its intended plane. Check both sides of a mirrored rig.
+3. Check the body mesh for fused limbs, non-welded duplicates where a continuous seam is intended, and thin or sparse topology at joints. Use a few well-placed loops across each flexible bend. Give hard shells and overlapping plates room to rotate. For dense generated meshes, rebuild unusable joints and transfer useful UVs or textures where practical.
+4. Identify the deform bones and the control bones. Use unique joint and mesh names. Test paw reach near full extension before binding. Disable stretch controls on limbs whose proportions must stay fixed and keep paw targets within reach. [Blender IK constraint](https://docs.blender.org/manual/en/5.0/animation/constraints/tracking/ik_solver.html)
+
+## 2. Bind and paint with a test pose
+
+1. **Start with the organic body.** Bind in the rest pose. Try automatic weights on a clean, continuous body. Use explicit vertex-group assignments for small rigid pieces, tight gaps, or a joint automatic weights cannot isolate. On an existing rig, inspect and preserve good groups before replacing a local region.
+2. **Inspect one group at a time.** Select a deform bone's group and isolate the affected limb with vertex or face selection masking. On the default color ramp, blue means zero and red means full influence for the active group. Inspect the far side too. On problem vertices, inspect the per-vertex group values in Edit Mode and use the mesh's Vertex Groups controls for precise assignments. Check neighboring groups to find competing influences.
+3. **Block the weights.** Give the pelvis, upper leg, lower leg, and paw firm ownership through the centers of their respective regions. Remove unrelated influences first, especially between mirrored legs, thigh and belly, tail and hind leg, and jaw and throat. Use direct assignments to clean small regions where brush falloff can reach nearby geometry.
+4. **Blend only across the moving crease.** Pose a single joint through the expected range. Use low-strength Add, Subtract, and Blur or a masked Smooth operation to blend between adjacent deform bones. A two-bone knee might begin at full thigh influence above the bend, pass through a shared zone, and end at full shin influence below it. Adjust the width and balance of that zone in the bent pose. Use Auto Normalize while brushing a mesh with valid starting weights. Mirror only when the geometry and left/right group mapping support it. Compare one corrected side with the other before mirroring.
+5. **Assign the rigid pieces explicitly.** Select every vertex of one plate, tooth set, horn, or claw that moves as a rigid unit. Clear unrelated *deform* group assignments for that selection and assign weight 1.0 to its carrying bone. Keep non-deform masks intact. Use separate plate bones for independently hinging pieces. Check a bent pose to confirm that the plate keeps its thickness and shape.
+6. **Clean and audit the export weights.** Filter operations to deform groups and use Clean sparingly to remove negligible influences without orphaning vertices. For Roblox, use Limit Total to retain at most four bone influences per vertex, then Normalize All across deform groups with Lock Active off unless a group is intentionally fixed. Recheck pruned vertices in motion. Every vertex of a skinned mesh needs an intended influence. Keep weights off the non-deforming root/control and confirm moving export bones have the intended weighted geometry. [Blender weight tools](https://docs.blender.org/manual/en/latest/sculpt_paint/weight_paint/editing.html) · [Roblox specifications](https://create.roblox.com/docs/art/modeling/specifications) · [Roblox custom creature example](https://create.roblox.com/docs/resources/beyond-the-dark/custom-characters)
+
+## 3. Trace stretching and clipping to the cause
+
+First reproduce the fault by moving one control. Compare the skeleton with the mesh in side and three-quarter views. If a simple FK rotation is available, compare it with the same bend in IK. Inspect the armor on its own and again with the body visible.
+
+| Symptom | Check and fix |
+| --- | --- |
+| Thigh becomes longer and the bones visibly scale | Check IK stretch or a rig-specific stretch property, unreachable paw targets, scale keys, inherited scale, and object-scale mismatch. Restore the intended bone lengths and retest the same reach. |
+| Knee or hock snaps sideways or reverses | Check placement, chain length, pole target, pole angle, and bone roll. Preserve a slight neutral pre-bend so the solver has a clear bend plane. Test the near-straight pose in both legs. |
+| Thigh mesh stretches while bone lengths stay stable | Inspect vertex memberships at both ends of the stretch, including the back side. Remove spill from the pelvis, opposite leg, or tail as appropriate. Reblend only the needed hip or knee transition. Add or reroute loops if the surface still collapses under correct weights. |
+| A few spikes stay behind or get pulled across the body | Check unweighted vertices, remote-bone influences, duplicate geometry, and duplicate deformation such as a second Armature modifier or conflicting bone parenting. Correct the offending vertices or binding, then verify that the rest of the mesh still follows the intended groups. |
+| A plate warps, peels, or stretches at its edge | Check every vertex's deform groups. Assign the rigid piece to its intended carrying bone. Check that it is not also moving through conflicting object parenting or another modifier. |
+| A plate stays rigid but passes through another part | Inspect hinge location and clearance at the first frame of collision. Move the pivot or reshape the interfering edge, segment the plate, or add a small corrective hinge motion. For poses outside the required range, limit the control only if the required motion still fits. |
+| Skin loses volume despite clean weights | Check topology, bend placement, and the intended range. Use Preserve Volume as a Blender comparison when diagnosing twist. Verify the exported deformation separately before relying on any Blender-only correction. |
+| A paw slides while planted | First check that the paw geometry follows its contact control. Then compare the world-space contact position over the support phase and correct control keys, interpolation, or the stride versus travel speed. |
+
+## 4. Prove the rig is ready for production animation
+
+- In a short test action or pose library, check neutral, each paw lift, deepest safe compression, extension, a turn with planted feet, and the signature emote's most demanding pose. Add jaw, tail, or wing extremes where the creature uses them.
+- Scrub the intermediate frames and the return to neutral. Confirm contact placement, stable limb lengths and bend direction, smooth flexible areas, rigid plate shape, and clear gaps between moving parts. Check hands, paws, or claws from underneath when a problem is hidden above.
+- For an existing animation, replay the affected clip after the fix to catch changed contact timing or new collisions. For a Roblox delivery, test a short baked motion round trip on the exact delivery mesh and skeleton. Compare the same failing pose in Blender and Studio and report the result.
